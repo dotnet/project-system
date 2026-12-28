@@ -15,6 +15,15 @@
                 SourceType="TargetResults" />
   </Rule.DataSource>
 
+  <BoolProperty Name="GeneratePathProperty"
+                ReadOnly="true"
+                Visible="false" />
+
+  <!-- Contains one property name for each version in Version, in the same order. A semicolon separates the names. -->
+  <StringProperty Name="GeneratePathPropertyName"
+                  ReadOnly="true"
+                  Visible="false" />
+
   <StringProperty Name="Version"
                   Visible="False" />
 
