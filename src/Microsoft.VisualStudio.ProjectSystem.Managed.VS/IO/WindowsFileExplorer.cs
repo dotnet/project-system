@@ -26,7 +26,7 @@ internal class WindowsFileExplorer : IFileExplorer
             // Tell Explorer to open the parent folder of the item, selecting the item
             ShellExecute(
                 string.Empty,
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "explorer.exe"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"),
                 parameters: $"/select,\"{path}\"");
         }
         else
@@ -47,7 +47,7 @@ internal class WindowsFileExplorer : IFileExplorer
         ShellExecute("explore", path);
     }
 
-    protected static void ShellExecute(string operation, string filePath, string? parameters = null)
+    internal virtual void ShellExecute(string operation, string filePath, string? parameters = null)
     {
         // Workaround of CLR bug 1134711; System.Diagnostics.Process.Start() does not support GB18030
         _ = ShellExecute(IntPtr.Zero, operation, filePath, parameters, lpDirectory: null, 1);
